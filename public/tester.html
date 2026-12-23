@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Raw Element 3D — You're Invited, Tester 👑</title><meta property='og:title' content='Raw Element 3D — Tester Invite 👑'><meta property='og:description' content='12 testers · 14 days · flood daily · admin status during testing'><style>body{background:#0a0a0a;color:#f5e6b8;font-family:Arial;margin:0;padding:24px;max-width:640px;margin:auto}h1{color:#d4af37}.card{border:1px solid #d4af37;border-radius:14px;padding:16px;margin:12px 0;background:#161616}button{background:#d4af37;border:0;padding:12px 20px;border-radius:20px;font-weight:bold;width:100%}input{width:100%;padding:12px;margin:6px 0;border-radius:8px;box-sizing:border-box}a{color:#d4af37}</style></head><body>
+<h1>👑 Raw Element 3D</h1><h2>You're invited, tester!</h2>
+<p>Google Play closed test: <b>12 testers · 14 straight days · use it every day</b> so Google sees it alive. You get <b>admin status during testing</b>.</p>
+<div class=card><p>Your unique tester code: <b id=refOut>—</b></p><p id=checked>Checking you in…</p></div>
+<div class=card><h3>Join the closed test</h3><input id=tn placeholder='Your name'><input id=te placeholder='Google email (for Play test)'><button onclick=tester()>✅ Count me in</button><p id=msg></p></div>
+<div class=card><h3>Steps</h3><ol><li>Sign up above with your Google email</li><li>Open the app and add it to your home screen</li><li>Use it every day for 14 days — flood it</li><li>Tell Wesley what's broken</li></ol><p><a id=openApp href='/'>👉 Open Raw Element 3D</a></p></div>
+<p>Legendary Legacy · RNO · FSO · Fly Shit Only</p>
+<script>
+const REF=(new URLSearchParams(location.search).get('ref')||localStorage.getItem('testerRef')||'').toUpperCase();
+refOut.textContent=REF||'DIRECT';
+openApp.href='/?ref='+encodeURIComponent(REF);
+if(REF){localStorage.setItem('testerRef',REF);fetch('/api/tester-visit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ref:REF,referrer:document.referrer})}).then(r=>checked.textContent=r.ok?'✅ Checked in — your visit is tracked under '+REF:'⚠️ Check-in failed, tell Wesley').catch(()=>checked.textContent='⚠️ Check-in failed, tell Wesley');}else checked.textContent='No code in link — ask Wesley for your unique link.';
+async function tester(){let r=await fetch('/api/testers',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:tn.value,email:te.value,ref:REF})});msg.textContent=r.ok?'✅ You are in! Now open the app and flood daily.':'⚠️ Enter your Google email.'}
+</script></body></html>

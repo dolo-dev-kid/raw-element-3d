@@ -2,5 +2,6 @@
 async function post(u,b){let r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});msg.textContent=r.ok?'✅ Sent! We will confirm payment/details — no auto-charge.':'⚠️ Fill all fields.'}
 function order(item){let name=prompt('Your name');let contact=prompt('Phone or email');if(name&&contact)post('/api/orders',{name,contact,item})}
 function book(){post('/api/bookings',{name:n.value,contact:c.value,details:d.value})}
-function tester(){post('/api/testers',{name:tn.value,email:te.value})}
+const REF=(new URLSearchParams(location.search).get('ref')||localStorage.getItem('testerRef')||'').toUpperCase();if(REF){localStorage.setItem('testerRef',REF);fetch('/api/tester-visit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ref:REF,referrer:document.referrer})}).catch(()=>{})}
+function tester(){post('/api/testers',{name:tn.value,email:te.value,ref:REF})}
 </script></body></html>
