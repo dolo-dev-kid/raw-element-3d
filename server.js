@@ -1,7 +1,7 @@
 
 const express=require('express');const path=require('path');const crypto=require('crypto');
 let MongoClient;try{({MongoClient}=require('mongodb'))}catch(e){}
-const app=express();app.set('trust proxy',1);app.use(express.json());app.use(express.static(path.join(__dirname,'public')));
+const app=express();app.set('trust proxy',1);app.use(express.json());app.get('/og-thumbnail.jpg',(req,res)=>{res.set('Content-Type','image/jpeg');res.set('Cache-Control','public, max-age=86400');res.send(Buffer.from(require('./ogImage'),'base64'))});app.use(express.static(path.join(__dirname,'public')));
 const APP={"name": "Raw Element 3D", "slug": "raw-element-3d", "db": "raw_element_3d", "items": [["Legendary Rolling Tray \u2014 3D Print", 34], ["Custom Grinder + Stash Jar Set", 49], ["Crown Ashtray \u2014 3D Print", 24], ["Custom Character Figure", 89], ["Full Smoke Kit \u2014 3D Print Set", 89]]};
 let db=null;const mem={orders:[],bookings:[],testers:[],visits:[]};
 const TESTER_REFS=Array.from({length:12},(_,i)=>'RE3D-'+String(i+1).padStart(2,'0'));
